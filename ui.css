@@ -1,0 +1,59 @@
+/* главный экран: карточка еды, плитки, меню на снегу, снежки и лазер */
+/* цвет и рисунок карточки по временам года */
+body{--pine:#1f4e87;--tint:#c9dff5}
+[data-season=winter]{--pine:#1f4e87;--accent:#1f4e87;--tint:#c9dff5;--mo:0.2;--motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(0)%22%3E%3Cpath d=%22M0 0V-90M-22 -78 0 -58 22 -78M-22 -50 0 -30 22 -50%22/%3E%3C/g%3E%3Cg transform=%22rotate(60)%22%3E%3Cpath d=%22M0 0V-90M-22 -78 0 -58 22 -78M-22 -50 0 -30 22 -50%22/%3E%3C/g%3E%3Cg transform=%22rotate(120)%22%3E%3Cpath d=%22M0 0V-90M-22 -78 0 -58 22 -78M-22 -50 0 -30 22 -50%22/%3E%3C/g%3E%3Cg transform=%22rotate(180)%22%3E%3Cpath d=%22M0 0V-90M-22 -78 0 -58 22 -78M-22 -50 0 -30 22 -50%22/%3E%3C/g%3E%3Cg transform=%22rotate(240)%22%3E%3Cpath d=%22M0 0V-90M-22 -78 0 -58 22 -78M-22 -50 0 -30 22 -50%22/%3E%3C/g%3E%3Cg transform=%22rotate(300)%22%3E%3Cpath d=%22M0 0V-90M-22 -78 0 -58 22 -78M-22 -50 0 -30 22 -50%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+[data-season=spring]{--pine:#9c3a68;--accent:#9c3a68;--tint:#ffeaf2;--mo:0.24;--motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Cg fill=%22%23fff%22%3E%3Cg transform=%22rotate(0)%22%3E%3Cpath d=%22M0 -12C-44 -34 -36 -88 -10 -92L0 -80 10 -92C36 -88 44 -34 0 -12Z%22/%3E%3C/g%3E%3Cg transform=%22rotate(72)%22%3E%3Cpath d=%22M0 -12C-44 -34 -36 -88 -10 -92L0 -80 10 -92C36 -88 44 -34 0 -12Z%22/%3E%3C/g%3E%3Cg transform=%22rotate(144)%22%3E%3Cpath d=%22M0 -12C-44 -34 -36 -88 -10 -92L0 -80 10 -92C36 -88 44 -34 0 -12Z%22/%3E%3C/g%3E%3Cg transform=%22rotate(216)%22%3E%3Cpath d=%22M0 -12C-44 -34 -36 -88 -10 -92L0 -80 10 -92C36 -88 44 -34 0 -12Z%22/%3E%3C/g%3E%3Cg transform=%22rotate(288)%22%3E%3Cpath d=%22M0 -12C-44 -34 -36 -88 -10 -92L0 -80 10 -92C36 -88 44 -34 0 -12Z%22/%3E%3C/g%3E%3C/g%3E%3Ccircle r=%2213%22 fill=%22%23ffd257%22/%3E%3C/svg%3E")}
+[data-season=summer]{--pine:#0d6476;--accent:#0d6476;--tint:#e2f6f9;--mo:0.42;--motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Ccircle r=%2242%22 fill=%22%23ffd257%22/%3E%3Cg stroke=%22%23ffd257%22 stroke-width=%2211%22 stroke-linecap=%22round%22%3E%3Cg transform=%22rotate(0)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(30)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(60)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(90)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(120)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(150)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(180)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(210)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(240)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(270)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(300)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3Cg transform=%22rotate(330)%22%3E%3Cpath d=%22M0 -62V-88%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+[data-season=autumn]{--pine:#8a4519;--accent:#8a4519;--tint:#ffeedd;--mo:0.42;--motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Cpath d=%22M0 62 -12 34 -52 46 -44 22 -90 -8 -72 -18 -80 -48 -50 -42 -42 -56 -22 -30 -28 -78 -14 -70 0 -96 14 -70 28 -78 22 -30 42 -56 50 -42 80 -48 72 -18 90 -8 44 22 52 46 12 34Z%22 fill=%22%23ffb43d%22/%3E%3Cpath d=%22M0 -60V96M0 20-46 -14M0 20 46 -14%22 fill=%22none%22 stroke=%22%238a4519%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+body{--fill:var(--g3);--card:#fff;--on:#17302d}[data-season=winter]{--fill:#d3dee9}[data-season=winter][data-time=evening]{--fill:#9da2ce}body:not([data-season=winter])[data-time=evening]{--fill:color-mix(in srgb,var(--g3) 75%,#4a4a9a)}[data-place=home][data-place][data-place]{--fill:#503731}
+[data-place=home]{--on:#fff3e4;--card:#fff3e4}
+#home{background:linear-gradient(var(--s1) 50%,var(--fill) 50%)}#home .stage{bottom:var(--shift,0px)}
+#off{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+#rows{position:absolute;z-index:6;left:14px;right:14px;bottom:var(--tabs,74px);display:grid;gap:10px}
+.busy #rows{pointer-events:none}.busy .cta{opacity:.7}
+#rows button{transition:transform .14s}#rows button:active,.big:active{transform:scale(.97)}
+/* еда: одна карточка, завтрак и ужин рядом */
+.food{position:relative;overflow:hidden;transition:background .6s;background:var(--pine);color:#fff;border-radius:28px;padding:8px;box-shadow:0 14px 28px -14px #0e1f35b3}
+.food>*{position:relative}.food::before,.food::after{content:"";position:absolute;background:var(--motif) center/contain no-repeat;opacity:var(--mo);animation:turn 70s linear infinite}
+.food::before{width:108px;height:108px;right:-32px;top:-34px}.food::after{width:32px;height:32px;left:39%;top:9px;animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}[data-season=autumn] .food::before,[data-season=autumn] .food::after{animation:sway 6s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.meals{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.meal{min-width:0;padding:9px 14px 10px;border-radius:21px;line-height:1.2}.meal.now{background:#ffffff1c}
+.meal small{display:flex;align-items:center;gap:5px;color:var(--tint);font-size:14px}.meal small svg{width:16px;height:16px;color:#ffd257}
+.meal b{display:block;font-size:25px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:1px 0}
+.meal span{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cta{width:100%;min-height:56px;margin-top:6px;border-radius:21px;background:#ffb43d;color:var(--ink);font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.done .cta{min-height:48px;background:#ffffff1c;color:#fff;font-size:16px}.cta svg{width:20px;height:20px;color:#ffd257}
+/* прогулка и игра: нажимается вся плитка */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;min-width:0;text-align:left;background:var(--card);border-radius:24px;padding:11px 14px 12px;line-height:1.25;box-shadow:0 12px 22px -14px #24456b99}
+.art{display:grid;place-items:center}.tile .art{height:38px;width:44px}.pic{overflow:visible}
+.plus{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center}.plus svg{width:18px;height:18px}
+.tile b{display:block;font-size:17px;margin-top:5px}.tile span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.due .plus{background:#ffb43d;color:var(--ink)}
+#earlier{position:relative;justify-self:center;min-height:30px;padding:0 10px;font-size:14px;font-weight:600;color:var(--on)}#earlier::after{content:"";position:absolute;inset:-4px -14px}
+#tabs{position:absolute;z-index:7;left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));display:grid;grid-auto-flow:column;grid-auto-columns:1fr;color:var(--on)}
+#tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;font-size:12px}#tabs b{font-weight:600}#tabs .on b{font-weight:800}#tabs .on .ic path{fill:currentColor}
+/* появление и новая отметка */
+.enter>*{animation:rise .6s cubic-bezier(.2,1.1,.3,1) both}.enter>:nth-child(2){animation-delay:.1s}.enter>:nth-child(3){animation-delay:.2s}@keyframes rise{from{transform:translateY(70px);opacity:0}}
+.new{animation:pop .55s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{0%{transform:scale(.9)}45%{transform:scale(1.050)}}
+/* снежки */
+#fx .shv{width:calc(44*var(--u));height:calc(110*var(--u));transform-origin:50% 90%;animation:none}#fx .shv svg{width:100%;height:100%}
+#fx .sball{width:calc(52*var(--u));height:calc(52*var(--u));margin:calc(-26*var(--u)) 0 0 calc(-26*var(--u));border-radius:50%;animation:none;background:radial-gradient(circle at 35% 30%,#fff 40%,#dfe9f4);box-shadow:inset -5px -7px 0 #c5d4e6,0 0 0 1.5px #8fa6c0,0 4px 8px #0003}
+/* лазер */
+#laserDot,#laserOff{display:none}.laser :is(#laserDot,#laserOff){display:block}.laser .stage,.laser .stage *{touch-action:none}
+#laserDot{width:calc(16*var(--u));height:calc(16*var(--u));margin:calc(-8*var(--u)) 0 0 calc(-8*var(--u));border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,#ff2a2a 30%,#ff2a2a88 55%,#ff2a2a00 72%);box-shadow:0 0 calc(14*var(--u)) calc(4*var(--u)) #ff2a2a66;transition:left .08s linear,top .08s linear}
+#laserOff{position:absolute;z-index:9;right:12px;top:calc(12px + env(safe-area-inset-top));height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700}
+/* меню игр */
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}#menu button{min-width:0;text-align:left;background:#fff;border-radius:24px;padding:14px;transition:transform .14s}#menu button:active{transform:scale(.97)}#menu b{display:block;font-size:17px;margin-top:8px;line-height:1.2}
+.gi{display:grid;place-items:center;width:54px;height:54px;object-fit:contain}.dot::before{content:"";width:24px;height:24px;border-radius:50%;background:#ff4a3d;box-shadow:0 0 0 9px #ff4a3d33}
+.two{position:relative}.two::before,.two::after{content:"";position:absolute;width:29px;height:39px;border-radius:9px;background:var(--pine);left:4px;top:8px;transform:rotate(-9deg)}.two::after{left:22px;background:#ffb43d;transform:rotate(9deg)}
+#records li{display:block;min-height:0;padding:9px 0;font-size:15px}
+/* история и настройки: снег и белые карточки */
+.page,dialog{background:var(--soft)}.page h2{font-size:32px}
+#all li:not(.day,.none){background:#fff;border:0;border-radius:20px;padding:6px 14px 6px 10px;margin-bottom:8px;min-height:66px;gap:10px;flex-wrap:wrap}
+#all .art{width:46px;flex:none}#all .art svg{width:36px;height:34px}#all time{width:auto;order:3;font-size:18px}#all .link{order:2;font-size:14px}#all .cancelled{opacity:.6}
+#all .day{border:0}
+.set{background:#fff;border-radius:24px;padding:0 16px}.set li:last-child{border:0}
+@media(max-width:374px){#tabs button{font-size:11px}.meal b{font-size:23px}.meal{padding-inline:10px}}
+@media(max-height:700px){.tile b{margin-top:0}.tile{padding-block:10px}#rows{gap:8px}.tile :is(.art,.plus){display:none}.tile.due{box-shadow:inset 0 0 0 3px #ffb43d}}
