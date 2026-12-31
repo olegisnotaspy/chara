@@ -3,7 +3,7 @@
 let pet3d=null;
 const poseUrl=n=>window.POSE_DATA?.[n]||`assets/pose-${n}.webp`;
 // где у позы лапы, в долях ширины рисунка: под ними тень
-const FOOT={eat:[.14,.82],joy:[.15,.78],ok:[.23,.72],play:[.11,.84],sad:[.08,.8],sadbed:[.08,.92],sadsit:[.29,.8],sleep:[.09,.89],sleepbed:[.02,.98],wait:[.22,.71],walk:[.27,.84],yawn:[.21,.78]};
+const FOOT={ok:[0.35,0.73],wait:[0.35,0.73],yawn:[0.35,0.73],sadsit:[0.35,0.73],sad:[0.17,0.67],walk:[0.27,0.73],play:[0.1,0.56],eat:[0.11,0.59],joy:[0.1,0.95],sleep:[0.12,1.03],sleepbed:[0.05,0.95],sadbed:[0.05,0.95]};
 const D=document.body.dataset,pick=a=>a[Math.random()*a.length|0];
 let temp=null,tempT,energy=100,lastAct='',poked=0,stroke=0,napUntil=0;
 const ICON={
@@ -114,15 +114,20 @@ window.react=type=>{
  if(type==='playing')ACTS.ball.run();
 };
 window.showPose=showPose;showPose();
-const flatPoses=window.POSE_DATA;
-function dogOff(){pet3d?.stop();pet3d=null;window.POSE_DATA=flatPoses;document.querySelectorAll('img[data-flat]').forEach(i=>i.src=i.dataset.flat);$('#dog3d')?.remove();document.body.classList.remove('d3');showPose()}
-addEventListener('load',()=>setTimeout(()=>{
+function dogOff(){pet3d?.stop();pet3d=null;$('#dog3d')?.remove();document.body.classList.remove('d3');showPose()}
+let tries=0;
+function dogOn(){
+ if(pet3d||tries>5)return;tries++;
  try{
-  const d=window.Dog3D.create($('.stage'),$('#chara'));pet3d=window.pet3d=d;d.tint({place:D.place,time:D.time,season:D.season,night:D.night});d.pose(temp||rest());d.onslow=dogOff;d.start();document.body.classList.add('d3');
-  d.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dogOff()});
-  setTimeout(()=>{if(!pet3d)return;try{window.POSE_DATA={...window.POSE_DATA,ok:d.snap('ok'),joy:d.snap('joy',[0,140,390,310])};const put=(i,u)=>{i.dataset.flat=i.getAttribute('src');i.src=u};document.querySelectorAll('img[src*="pose-ok"]:not(#pose),#catcher').forEach(i=>put(i,POSE_DATA.ok));put($('#settings img'),POSE_DATA.joy)}catch(_){}},60);
+  const d=window.Dog3D.create($('.stage'),$('#chara'));pet3d=window.pet3d=d;d.tint({place:D.place,time:D.time,season:D.season,night:D.night});d.pose(temp||rest());d.onslow=()=>{tries=9;dogOff()};d.start();document.body.classList.add('d3');
+  // iPhone забирает видеопамять у свёрнутого приложения: пока её нет, видна картинка, потом собираем Чару заново
+  d.canvas.addEventListener('webglcontextlost',()=>{if(pet3d!==d)return;dogOff();again()});
  }catch(_){dogOff()}
-},450)); // 3D после анимации входа, чтобы не дёргалось
+}
+const again=()=>setTimeout(()=>{if(!document.hidden)dogOn()},600);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pet3d&&window.Dog3D)again()});
+// ждём только саму Чару, а не всю страницу: скрипт Telegram бывает медленным. 450 мс на анимацию входа
+setTimeout(function wait(n=0){if(window.Dog3D)dogOn();else if(n<300)setTimeout(wait,200,n+1)},450);
 // Чара следит за пальцем
 {const st=$('.stage'),see=e=>{if(!pet3d)return;const r=st.getBoundingClientRect(),k=390/r.width;pet3d.look(((e.clientX-r.left)*k-150)/170,((e.clientY-r.top)*k-370)/190)};st.addEventListener('pointerdown',see,true);st.addEventListener('pointermove',see,true)}
 for(const n in FOOT)new Image().src=poseUrl(n); // чтобы позы менялись без мигания
