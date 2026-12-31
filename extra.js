@@ -122,7 +122,7 @@ addEventListener('load',()=>setTimeout(()=>{
   d.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dogOff()});
   setTimeout(()=>{if(!pet3d)return;try{window.POSE_DATA={...window.POSE_DATA,ok:d.snap('ok'),joy:d.snap('joy',[0,140,390,310])};const put=(i,u)=>{i.dataset.flat=i.getAttribute('src');i.src=u};document.querySelectorAll('img[src*="pose-ok"]:not(#pose),#catcher').forEach(i=>put(i,POSE_DATA.ok));put($('#settings img'),POSE_DATA.joy)}catch(_){}},60);
  }catch(_){dogOff()}
-},0));
+},450)); // 3D после анимации входа, чтобы не дёргалось
 // Чара следит за пальцем
 {const st=$('.stage'),see=e=>{if(!pet3d)return;const r=st.getBoundingClientRect(),k=390/r.width;pet3d.look(((e.clientX-r.left)*k-150)/170,((e.clientY-r.top)*k-370)/190)};st.addEventListener('pointerdown',see,true);st.addEventListener('pointermove',see,true)}
 for(const n in FOOT)new Image().src=poseUrl(n); // чтобы позы менялись без мигания
@@ -176,6 +176,7 @@ $('#bell').onclick=pushOn;$('#push').onclick=()=>pushed()?pushOff():pushOn();bel
 let widget='';
 window.prepSettings=async()=>{if(widget||!FAMILY)return;try{widget=await(await fetch('chara-widget.js')).text()}catch(e){}};
 $('#copyW').onclick=async()=>{
+ if(FAMILY&&!store('code')){if(await askWord())say('Слово подошло. Нажмите «Скопировать» ещё раз');return}
  if(!FAMILY)return say('Виджет заработает после подключения сервера');
  if(!widget)return say('Нет связи, попробуйте ещё раз');
  if(!store('code'))return say('Код для виджета берите в приложении с иконки: там есть семейное слово');
@@ -184,6 +185,5 @@ $('#copyW').onclick=async()=>{
  try{await navigator.clipboard.writeText(text);say('Код скопирован. Вставьте его в Scriptable')}catch(e){say('Не удалось скопировать')}
 };
 
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-// скрипт Telegram грузим, только если открыли из Telegram: иначе он тормозил запуск
-if(/tgWebApp/.test(location.hash)){const s=el('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=()=>{const tg=window.Telegram?.WebApp;if(!tg?.initData)return;tg.ready();tg.expand();tg.disableVerticalSwipes?.();tg.BackButton.onClick(()=>go('home'))};document.head.append(s)}
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!/tgWebApp/.test(location.hash))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Telegram: tg.js

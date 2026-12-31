@@ -1,5 +1,5 @@
-const C='chara-v30',POSES=['ok','wait','sad','sleep','eat','walk','play','yawn','sadbed','sleepbed','sadsit','joy'];
-const F=['./','index.html','style.css','logic.js','config.js','api.js','app.js','extra.js','games.js','ui.css','art.js','ui.js','play.js','dog3d.js','manifest.json','icon.png','fonts/rubik-cyrillic-wght-normal.woff2','fonts/rubik-latin-wght-normal.woff2',...POSES.map(p=>`assets/pose-${p}.webp`)];
+const C='chara-v31',POSES=['ok','wait','sad','sleep','eat','walk','play','yawn','sadbed','sleepbed','sadsit','joy'];
+const F=['./','index.html','style.css','logic.js','config.js','api.js','app.js','extra.js','games.js','ui.css','art.js','ui.js','play.js','dog3d.js','tg.js','manifest.json','icon.png','fonts/rubik-cyrillic-wght-normal.woff2','fonts/rubik-latin-wght-normal.woff2',...POSES.map(p=>`assets/pose-${p}.webp`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 // сначала сеть, без неё из кэша; запросы к серверу (POST) не кэшируются
