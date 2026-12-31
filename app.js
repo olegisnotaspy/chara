@@ -19,6 +19,7 @@ plate(store('sign'));
 function apply(r,quiet){
  if(r.success){
   homeData(r);
+  if(r.me){user=r.me;store('user',JSON.stringify(user));$('#me').textContent=user.name}
   events=r.events;loaded=true;
   for(const k in pending)if(events.some(e=>e.requestId===pending[k].requestId))delete pending[k]; // дошло со второго раза
   if(r.tz&&r.tz!==TZ){TZ=r.tz;store('tz',TZ)}
@@ -114,7 +115,7 @@ function hello(){
  if(!d.open)d.showModal();
 }
 $('#hello').oncancel=e=>{if(!user)e.preventDefault()};
-$('#who').onclick=hello;
+$('#who').onclick=()=>user?.id.startsWith('tg')?say('Имя меняется в боте: напишите ему /name и новое имя'):hello();
 
 // отметка задним числом
 const W={type:'feeding',min:0};
@@ -146,7 +147,9 @@ function toast(e){if(e)show(`${NOUN[e.type]} в ${hm(e.eventTime)}: отмече
 
 $('#hours').textContent=Object.values(SLOTS).map(s=>clock(s.from)+'-'+clock(s.to)).join(', ');
 if(FAMILY){events=JSON.parse(store('cache')||'[]')}
-if(user){user.id=idFor(user.name);$('#me').textContent=user.name}else hello();
+if(user){if(!TGDATA)user.id=idFor(user.name);$('#me').textContent=user.name}
+else if(TGDATA&&FAMILY)api('state').then(r=>{if(r.me)apply(r);else hello()}); // из бота входим без слова
+else hello();
 render();sync();
 setInterval(()=>{if(!document.hidden)sync()},CONFIG.syncMs);
 setInterval(()=>{if(!document.hidden&&!busy)render()},30000); // часы идут и без сети

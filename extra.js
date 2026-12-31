@@ -178,6 +178,7 @@ window.prepSettings=async()=>{if(widget||!FAMILY)return;try{widget=await(await f
 $('#copyW').onclick=async()=>{
  if(!FAMILY)return say('Виджет заработает после подключения сервера');
  if(!widget)return say('Нет связи, попробуйте ещё раз');
+ if(!store('code'))return say('Код для виджета берите в приложении с иконки: там есть семейное слово');
  const v={API:new URL(CONFIG.apiUrl,location.href).href,CODE:store('code')||'',NAME:user.name,SITE:new URL('./',location.href).href};
  const text=widget.replace(/^const (API|CODE|NAME|SITE)='.*?';/gm,(_,k)=>`const ${k}=${JSON.stringify(v[k])};`);
  try{await navigator.clipboard.writeText(text);say('Код скопирован. Вставьте его в Scriptable')}catch(e){say('Не удалось скопировать')}
