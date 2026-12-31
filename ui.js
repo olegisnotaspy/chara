@@ -31,7 +31,7 @@ $('#rows').onclick=e=>{const b=e.target.closest('button');if(b)b.id==='earlier'?
 // двор поднимаем так, чтобы лапы Чары стояли сразу над строками
 function place(){
  const home=$('#home').getBoundingClientRect(),k=$('.stage').offsetWidth/390;if(!k)return; // главный экран закрыт
- const tabs=home.bottom-$('#tabs').getBoundingClientRect().top+4;
+ const tabs=home.height-$('#tabs').offsetTop+4; // offsetTop: анимация входа двигает меню и сбивала замер
  $('#home').style.setProperty('--tabs',tabs+'px');
  $('#home').style.setProperty('--shift',Math.max(0,$('#rows').offsetHeight+tabs-277*k+14)+'px');
 }
