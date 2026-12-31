@@ -1,7 +1,7 @@
 // ---- Чара: позы, силы и реакции ----
 // объёмная Чара (dog3d.js). Если телефон её не тянет, остаются рисунки
 let pet3d=null;
-const poseUrl=n=>window.POSE_DATA?.[n]||`assets/pose-${n}.webp`;
+const poseUrl=n=>window.POSE_DATA?.[n]||`assets/pose-${n}.webp?v=53168925`;
 // дома она на пуфике или перед ним и меньше ростом: свои картинки
 const here=n=>D.place==='home'&&!/bed$/.test(n)?'home-'+n:n;
 // где у позы лапы, в долях ширины рисунка: под ними тень
@@ -181,7 +181,7 @@ $('#bell').onclick=pushOn;$('#push').onclick=()=>pushed()?pushOff():pushOn();bel
 
 // код виджета сразу с именем, словом и адресом
 let widget='';
-window.prepSettings=async()=>{if(widget||!FAMILY)return;try{widget=await(await fetch('chara-widget.js')).text()}catch(e){}};
+window.prepSettings=async()=>{if(widget||!FAMILY)return;try{widget=await(await fetch('chara-widget.js?v=53168925')).text()}catch(e){}};
 $('#copyW').onclick=async()=>{
  if(FAMILY&&!store('code')){if(await askWord())say('Слово подошло. Нажмите «Скопировать» ещё раз');return}
  if(!FAMILY)return say('Виджет заработает после подключения сервера');
