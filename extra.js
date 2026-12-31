@@ -55,7 +55,7 @@ const ACTS={
  dance:{need:55,cost:14,run(){hold('ok',2200,'hop2');land(300);land(720);land(1140);many('note',4,190,320)}},
  spin:{need:55,cost:14,run(){hold('ok',1900,'spin');land(500);many('star',4,190,330)}},
  roll:{need:25,cost:8,run(){hold('joy',2800,'flop');land(250);many('heart',4,190,400)}},
- ball:{need:45,cost:14,run(){turn(false);hold('wait',2000,'tilt');fx('ball',318,506,{cls:'toss',s:46,t:1.05});clearTimeout(tempT);tempT=setTimeout(()=>{hold('play',2400,'hop');land()},980)}},
+ ball:{need:45,cost:14,run(){turn(false);hold('wait',2000,'tilt');D.ball='1';if(pet3d)pet3d.toss();else fx('ball',318,506,{cls:'toss',s:46,t:.92});clearTimeout(tempT);tempT=setTimeout(()=>{hold('play',2400,'hop');land();setTimeout(()=>delete D.ball,300)},980)}},
  zoom:{need:70,cost:22,run(){hold('walk',2400,'run');puff();setTimeout(puff,350);setTimeout(puff,1700)}},
  shake:{need:20,cost:8,run(){hold('wait',1500,'shake');if(D.place==='yard'&&D.season==='winter')many('puff',10,190,370,{s:7,y:-30,t:.8})}},
  bow:{need:35,cost:8,run(){hold('play',1900,'wig');setTimeout(()=>wiggle(false),900)}},

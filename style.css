@@ -86,3 +86,5 @@ input{width:100%;min-height:52px;margin-top:10px;padding:0 16px;font-size:17px;b
 #field{flex:1;position:relative;overflow:hidden;touch-action:none;border-radius:20px;background:linear-gradient(#e3f3fc 82%,#86c25a 82%)}#catcher{position:absolute;bottom:0;left:50%;translate:-50% 0;width:32%;pointer-events:none}#game:not(.ball) #catcher{display:none}.drop{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#d6e84a;border:3px solid var(--ink)}
 #field .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;height:100%}#field :is(.grid,.cups) button{background:#fff;border-radius:16px;font-size:30px;font-weight:800;border:3px solid var(--ink)}#field .cups{position:absolute;inset:0;--t:400ms}#field .cups button{position:absolute;top:28%;height:34%;transition:left var(--t)}#field .cups img{width:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* мячик один: пока Чара играет, с ковра он пропадает */
+[data-ball] .toy,[data-pose=play] .toy{visibility:hidden}
