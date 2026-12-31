@@ -88,3 +88,5 @@ input{width:100%;min-height:52px;margin-top:10px;padding:0 16px;font-size:17px;b
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* мячик один: пока Чара играет, с ковра он пропадает */
 [data-ball] .toy,[data-pose=play] .toy{visibility:hidden}
+/* у домашних картинок тень от пуфика уже на месте */
+[data-place=home] #dogSh{display:none}

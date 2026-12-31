@@ -2,6 +2,8 @@
 // объёмная Чара (dog3d.js). Если телефон её не тянет, остаются рисунки
 let pet3d=null;
 const poseUrl=n=>window.POSE_DATA?.[n]||`assets/pose-${n}.webp`;
+// дома она на пуфике или перед ним и меньше ростом: свои картинки
+const here=n=>D.place==='home'&&!/bed$/.test(n)?'home-'+n:n;
 // где у позы лапы, в долях ширины рисунка: под ними тень
 const FOOT={ok:[0.35,0.73],wait:[0.35,0.73],yawn:[0.35,0.73],sadsit:[0.35,0.73],sad:[0.17,0.67],walk:[0.27,0.73],play:[0.1,0.56],eat:[0.11,0.59],joy:[0.1,0.95],sleep:[0.12,1.03],sleepbed:[0.05,0.95],sadbed:[0.05,0.95]};
 const D=document.body.dataset,pick=a=>a[Math.random()*a.length|0];
@@ -21,13 +23,13 @@ function rest(){ // поза, когда никто не трогает
  return D.walk&&D.place==='yard'?'walk':'ok';
 }
 function showPose(){
- const n=temp||rest(),p=$('#pose');
+ const n=temp||rest(),p=$('#pose'),src=here(n);if(p.dataset.src!==src){p.dataset.src=src;p.src=poseUrl(src)}
  if(p.dataset.n!==n){
-  p.dataset.n=n;D.pose=n;p.src=poseUrl(n);
+  p.dataset.n=n;D.pose=n;
   const[a,b]=FOOT[n],s=$('#dogSh').style;s.left=`calc(${28+334*a-10}*var(--u))`;s.width=`calc(${334*(b-a)+20}*var(--u))`;
   if(!pet3d&&!$('#act').className)anim('swap');
  }
- if(pet3d){pet3d.pose(n);pet3d.tint({place:D.place,time:D.time,season:D.season,night:D.night})}
+ if(pet3d){pet3d.tint({place:D.place,time:D.time,season:D.season,night:D.night});pet3d.pose(n)}
 }
 const wiggle=on=>{if(pet3d)on?pet3d.act('wig'):pet3d.calm();else $('#act').className=on?'a-wig':''};
 const turn=l=>{$('#flip').classList.toggle('l',l);pet3d?.face(l)};
@@ -130,7 +132,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pet3d&&w
 setTimeout(function wait(n=0){if(window.Dog3D)dogOn();else if(n<300)setTimeout(wait,200,n+1)},450);
 // Чара следит за пальцем
 {const st=$('.stage'),see=e=>{if(!pet3d)return;const r=st.getBoundingClientRect(),k=390/r.width;pet3d.look(((e.clientX-r.left)*k-150)/170,((e.clientY-r.top)*k-370)/190)};st.addEventListener('pointerdown',see,true);st.addEventListener('pointermove',see,true)}
-for(const n in FOOT)new Image().src=poseUrl(n); // чтобы позы менялись без мигания
+for(const n in FOOT)new Image().src=poseUrl(here(n)); // чтобы позы менялись без мигания
 
 // игра «Мячик»: в семейную историю не пишется
 let run=0,x=.5;const field=$('#field'),dog=$('#catcher');
