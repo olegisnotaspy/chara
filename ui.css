@@ -62,3 +62,40 @@ body{--fill:var(--g3);--card:#fff;--on:#17302d}[data-season=winter]{--fill:#d3de
 @media(max-height:700px){.tile b{margin-top:0}.tile{padding-block:10px}#rows{gap:8px}.tile :is(.art,.plus){display:none}.tile.due{box-shadow:inset 0 0 0 3px #ffb43d}}
 /* внутри Telegram «Назад» и напоминания свои */
 .tg #back,.tg #bell{display:none}
+
+/* правки: январь 2027 */
+h2:focus{outline:0}
+/* две плашки сверху не накладываются */
+body:has(#toast:not([hidden])) #off{visibility:hidden}
+/* рисунок ждёт, пока 3D-Чара проявится: без прозрачного мига */
+.d3:not(.d3on) :is(#pose,#dogSh){visibility:visible}
+/* рисованная Чара снова дышит после быстрого входа */
+#pose{--br:3.4s;animation:hello .34s cubic-bezier(.2,1.5,.4,1) both,breathe var(--br) .34s ease-in-out infinite}[data-pose^=sleep] #pose{--br:5.2s}[data-tired="1"] #pose{--br:1.5s}
+/* карточки в играх не слипаются, трава не лезет под «Пары» */
+#field .cups button{margin:0 3px;border-width:2px}#field .cups button{max-width:calc(30.6% - 6px)}.pairs #field{background:#e3f3fc}
+.set button{padding:10px 0}
+/* мяч лежит на ковре целиком, а не под карточкой */
+.room .toy{transform:translate(-30px,-42px)}
+[data-season=autumn][data-time=evening]{--on:#fff}
+@media(max-width:374px){.set button{padding:12px 0}}
+@media(max-width:340px){#tabs{left:2px;right:2px}#tabs button{font-size:10px}}
+@media(max-height:600px){.cta,.done .cta{min-height:42px;margin-top:2px;font-size:16px}.meal{padding-block:5px 5px}.meal b{font-size:21px}.food{padding:6px;border-radius:24px}#rows{gap:6px}.tile{padding-block:7px;border-radius:18px}#tabs button{min-height:44px}#earlier{min-height:24px}}
+/* телефон боком: страница листается, Чара видна целиком */
+@media(max-height:520px) and (orientation:landscape){#home{height:820px}main{max-width:400px}.stage{width:100%}}
+
+/* привет издалека: одна строка в небе, уходит после «Передать» */
+#hey{position:absolute;z-index:7;top:calc(12px + var(--st,env(safe-area-inset-top)));left:12px;right:12px;display:flex;align-items:center;gap:12px;background:#fffffff2;color:var(--ink);border-radius:18px;padding:8px 8px 8px 16px;animation:down .3s}#hey[hidden],#hey [hidden]{display:none}
+#hey div{flex:1;min-width:0}#hey :is(b,span,small){display:block;line-height:1.25}#hey b{font-size:15px;font-weight:700}#hey span{font-size:14px;overflow-wrap:anywhere}#hey div:not(.all) span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#hey small{font-size:12px;opacity:.7}#hey small:empty{display:none}
+#hey button{flex:none;min-height:44px;padding:0 16px;border-radius:13px;background:var(--ink);color:#fff;font-weight:600;font-size:15px}#hey button:disabled{opacity:.5}
+body:is(.laser,:has(#toast:not([hidden])),:has(#off:not([hidden]))) #hey{visibility:hidden}
+.duo{display:flex;justify-content:center;gap:34px}#hiBtn{position:relative;min-height:30px;font-size:14px;font-weight:600;color:var(--on)}#hiBtn::after{content:"";position:absolute;inset:-4px -14px}
+#heyErr{color:var(--accent);font-weight:600;margin-top:8px}#heyErr:empty{display:none}#hi .big{margin-top:14px}#heyLast{margin-top:12px;color:var(--mute);font-size:14px;line-height:1.5}
+@media(max-height:600px){#hiBtn{min-height:24px}#hey{top:6px;padding:5px 5px 5px 12px;gap:8px}#hey b{font-size:14px}#hey span{font-size:13px}}
+
+/* мини-игры в одном стиле с сайтом */
+.drop{width:40px;height:40px;margin:-20px;background:none;border:0}.drop svg{display:block}
+#field :is(.grid,.cups) button{display:grid;place-items:center;border:0;box-shadow:0 2px 8px #17302d24}#field :is(.grid,.cups) svg{width:58px;height:58px;max-width:74%}#field .paw{width:44px;height:44px;fill:#a9c6e0}
+:is(.shell,.pairs) #field{background:#e3f3fc}
+/* ночью пол под кнопками того же цвета, что в комнате */
+[data-night="1"][data-place=home][data-place][data-place]{--fill:#352a36}
+[data-time=evening]:not([data-place=home]){--wash:linear-gradient(#3b3f8a36,#4f467c2e)}

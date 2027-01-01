@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,'0');
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text||'',className:cls||''});
 const FAMILY=!!CONFIG.apiUrl;
-let user=JSON.parse(store('user')||'null'),events=[],busy=false,seq=0,pending={},vapid='',loaded=!FAMILY;
+let user=JSON.parse(store('user')||'null'),events=[],busy=false,seq=0,pending={},vapid='',loaded=!FAMILY,noNet=false;
 const NOUN={feeding:'Еда',walking:'Прогулка',playing:'Игра'};
 const ERR={network:'Нет связи. Отметка не записана, нажмите ещё раз.',permission_denied:'Семейное слово не подошло. Проверьте его в настройках.',not_owner:'Отменить может только тот, кто отметил.'};
 const hm=d=>clock(wall(+new Date(d)).min);
@@ -13,21 +13,23 @@ const newest=l=>[...l].sort((a,b)=>Date.parse(b.eventTime)-Date.parse(a.eventTim
 function ask(title,text,yes,no='Не надо'){return new Promise(done=>{const d=$('#ask');d.returnValue='';$('#askT').textContent=title;$('#askP').textContent=text;$('#askY').textContent=yes;$('#askN').textContent=no;d.onclose=()=>done(d.returnValue==='yes');d.showModal()})}
 // имена и табличку в открытой версии сайта присылает сервер, после семейного слова
 let names=CONFIG.names;try{names=JSON.parse(store('names'))||names}catch(e){}
-function plate(s){const t=$('.plate text');if(!t||!s)return;t.textContent=s;t.setAttribute('textLength',Math.min(74,s.length*7))}
+function plate(s){const t=$('.plate text');if(!t||!s)return;t.textContent=s;t.setAttribute('textLength',Math.min(66,s.length*6.2))}
 function homeData(r){if(Array.isArray(r.names)&&r.names.length){names=r.names;store('names',JSON.stringify(names))}if(r.sign){store('sign',r.sign);plate(r.sign)}}
 plate(store('sign'));
 function apply(r,quiet){
  if(r.success){
-  homeData(r);
+  homeData(r);if(r.scores){window.SCORES=r.scores;if(window.setScores)setScores(r.scores)}
   if(r.me){user=r.me;store('user',JSON.stringify(user));$('#me').textContent=user.name}
-  events=r.events;loaded=true;
+  events=r.events;loaded=true;noNet=false;
   for(const k in pending)if(events.some(e=>e.requestId===pending[k].requestId))delete pending[k]; // дошло со второго раза
   if(r.tz&&r.tz!==TZ){TZ=r.tz;store('tz',TZ)}
   if(r.vapid)vapid=r.vapid;
+  if(r.hellos)window.setHellos?.(r.hellos);
   if(FAMILY)store('cache',JSON.stringify(events));
   $('#net').textContent=FAMILY?'Обновлено в '+hm(new Date(now())):'Только на этом телефоне';
   $('#off').hidden=true;render();
  }else if(r.code!=='confirmation_required'){
+  if(!loaded&&!noNet){noNet=true;render()}
   const m=ERR[r.code]||'Не получилось, попробуйте ещё раз.';$('#net').textContent=r.code==='network'?'Нет связи':m;
   if(quiet){$('#off').textContent=r.code==='network'?'Нет связи, данные могут быть старыми':m;$('#off').hidden=false}else say(m);
  }
@@ -61,7 +63,7 @@ async function cancel(id){seq++;apply(await api('cancel',{id,userId:user.id}))}
 
 function headline(s){
  const slot=SLOTS[s.slot],part=s.slot==='am'?'Утренняя еда':'Вечерняя еда';
- if(!loaded&&!events.length)return['Чара','Загружаю отметки'];
+ if(!loaded&&!events.length)return['Чара',noNet?'Нет связи':'Загружаю отметки'];
  if(s.phase==='due')return['Надо покормить Чару!',`${part} до ${clock(slot.to)}`];
  if(s.phase==='late')return['Чару покормили?',`Отметки нет, время было до ${clock(slot.to)}`];
  if(s.night)return['Чара спит',`Завтрак с ${clock(SLOTS.am.from)}`];
@@ -72,7 +74,7 @@ function headline(s){
 function render(){
  const s=status(events,now(),wall),[h,sub]=headline(s),ds=document.body.dataset;
  $('#title').textContent=h;$('#sub').textContent=sub;
- ds.phase=s.phase;ds.night=s.night?'1':'';
+ ds.phase=loaded||events.length?s.phase:'wait';ds.night=s.night?'1':'';
  ds.walk=s.needWalk?'1':'';
  const hr=s.min/60;ds.time=hr>=17?'evening':hr<11?'morning':'day';ds.place=hr>=21||hr<7?'home':'yard';
  ds.season=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][+wall(now()).day.slice(5,7)-1];

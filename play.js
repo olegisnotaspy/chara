@@ -8,7 +8,7 @@ const bark=(n=2)=>sound((ac,t0)=>{for(let i=0;i<n;i++){const t=t0+i*.2,o=ac.crea
  f.type='bandpass';f.frequency.value=1100;f.Q.value=1.4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.16);
  o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}});
 const happy=()=>{if(temp==='sleep'||temp==='eat')return false;const k=Math.random();
- if(k<.45){hold('play',1900,'hop');land()}else if(k<.75){hold('ok',2000,'hop2');land(300);land(720)}else{hold('ok',1800,'spin');land(500)}return true};
+ if(k<.45){hold('pounce',1900,'hop');land()}else if(k<.75){hold('ok',2000,'hop2');land(300);land(720)}else{hold('ok',1800,'spin');land(500)}return true};
 {const st=$('.stage'),snowy=()=>D.place==='yard'&&D.season==='winter';let busy=0;
  const SHV='<svg viewBox="0 0 60 150" aria-hidden="true"><path d="M27 8h6v86h-6z" fill="#b97a45" stroke="#4a2f22" stroke-width="2"/><rect x="19" y="2" width="22" height="9" rx="4.5" fill="#e0832f" stroke="#4a2f22" stroke-width="2"/><path d="M14 92h32l4 34q-20 14-40 0z" fill="#d2463a" stroke="#4a2f22" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 112q9-8 18-4 8-6 16 0 6 2 4 6-20 10-38 0z" fill="#fff" stroke="#c9d8e8" stroke-width="1.5"/></svg>';
  const P=(x,y)=>({left:`calc(${x}*var(--u))`,top:`calc(${y}*var(--u))`});
@@ -31,7 +31,7 @@ const happy=()=>{if(temp==='sleep'||temp==='eat')return false;const k=Math.rando
 {const st=$('.stage'),dot=$('#laserDot');
  const zap=()=>sound((ac,t)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(3200,t+.25);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)});
  let on=false,last=0,lx=0,ly=0,tm;
- const stop=()=>{on=false;document.body.classList.remove('laser');clearTimeout(tm);if(temp!=='sleep'){hold('joy',2600,'flop');land(250);many('heart',4,190,400)}};
+ const stop=()=>{on=false;document.body.classList.remove('laser');clearTimeout(tm);turn(false);if(temp!=='sleep'){hold('joy',2600,'flop');land(250);many('heart',4,190,400)}};
  const start=()=>{if(on)return;on=true;document.body.classList.add('laser');zap();napUntil=0;temp=null;hold('wait',1500,'tilt');fx('?',250,300,{y:-40});
   const r=st.getBoundingClientRect();move(r.left+r.width*.75,r.top+r.height*.62);tm=setTimeout(stop,45000)};
  $('#laserOff').onclick=stop;$('#tabs').addEventListener('click',()=>{if(on)stop()},true);
@@ -41,7 +41,7 @@ const happy=()=>{if(temp==='sleep'||temp==='eat')return false;const k=Math.rando
   const now=Date.now(),sp=Math.hypot(x-lx,y-ly);lx=x;ly=y;
   if(now-last>900&&(sp>25||(x>60&&x<330&&y>300&&y<560))){last=now;
    const near=x>70&&x<320&&y>290&&y<570;
-   if(near){hold('play',1200,'hop');land();if(Math.random()<.5){bark(1);fx('Гав!',x>195?235:145,300,{y:-50,t:1})}}
+   if(near){hold('pounce',1200,'hop');land();if(Math.random()<.5){bark(1);fx('Гав!',x>195?235:145,300,{y:-50,t:1})}}
    else if(Math.random()<.5)hold('wait',900,'tilt');else{hold('walk',900,'run');puff()}}}
  st.addEventListener('pointerdown',e=>{if(on){e.stopPropagation();e.preventDefault();move(e.clientX,e.clientY)}},true);
  st.addEventListener('pointermove',e=>{if(on&&(e.buttons||e.pointerType==='touch'))move(e.clientX,e.clientY)},true);

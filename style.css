@@ -87,6 +87,8 @@ input{width:100%;min-height:52px;margin-top:10px;padding:0 16px;font-size:17px;b
 #field .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;height:100%}#field :is(.grid,.cups) button{background:#fff;border-radius:16px;font-size:30px;font-weight:800;border:3px solid var(--ink)}#field .cups{position:absolute;inset:0;--t:400ms}#field .cups button{position:absolute;top:28%;height:34%;transition:left var(--t)}#field .cups img{width:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* мячик один: пока Чара играет, с ковра он пропадает */
-[data-ball] .toy,[data-pose=play] .toy{visibility:hidden}
+.toy{transition:visibility 0s 1.1s}[data-ball] .toy,:is([data-pose=play],[data-pose=bring],[data-pose=pick],[data-pose=drop]) .toy{visibility:hidden;transition:none}
 /* у домашних картинок тень от пуфика уже на месте */
 [data-place=home] #dogSh{display:none}
+
+.a-peek{animation:tilt 1.9s ease-in-out}.a-sneeze{animation:tw .5s ease}

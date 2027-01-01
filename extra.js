@@ -1,11 +1,13 @@
 // ---- Чара: позы, силы и реакции ----
 // объёмная Чара (dog3d.js). Если телефон её не тянет, остаются рисунки
 let pet3d=null;
-const poseUrl=n=>window.POSE_DATA?.[n]||`assets/pose-${n}.webp?v=53168925`;
+const poseUrl=n=>window.POSE_DATA?.[n]||`assets/pose-${n.replace(/[a-z]+$/,k=>LIKE[k]||k)}.webp?v=53168930`;
 // дома она на пуфике или перед ним и меньше ростом: свои картинки
 const here=n=>D.place==='home'&&!/bed$/.test(n)?'home-'+n:n;
 // где у позы лапы, в долях ширины рисунка: под ними тень
-const FOOT={ok:[0.35,0.73],wait:[0.35,0.73],yawn:[0.35,0.73],sadsit:[0.35,0.73],sad:[0.17,0.67],walk:[0.27,0.73],play:[0.1,0.56],eat:[0.11,0.59],joy:[0.1,0.95],sleep:[0.12,1.03],sleepbed:[0.05,0.95],sadbed:[0.05,0.95]};
+const FOOT={ok:[0.35,0.73],wait:[0.35,0.73],yawn:[0.35,0.73],sadsit:[0.35,0.73],sad:[0.17,0.67],walk:[0.27,0.73],play:[0.1,0.56],eat:[0.11,0.59],joy:[0.1,0.95],sleep:[0.12,1.03],sleepbed:[0.05,0.95],sadbed:[0.05,0.95],suslik:[.35,.73],beg:[.35,.73],paw:[.3,.73],bring:[.35,.73],sniff:[.2,.73],dig:[.1,.56],stretch:[.1,.56],pounce:[.1,.56],pick:[.1,.56],drop:[.1,.56]};
+// для рисунков без 3D: новые позы берём из похожих
+const LIKE={paw:'wait',sniff:'eat',dig:'pounce',stretch:'pounce',pick:'play',drop:'play'};LIKE.sniff='wait';
 const D=document.body.dataset,pick=a=>a[Math.random()*a.length|0];
 let temp=null,tempT,energy=100,lastAct='',poked=0,stroke=0,napUntil=0;
 const ICON={
@@ -57,14 +59,25 @@ const ACTS={
  dance:{need:55,cost:14,run(){hold('ok',2200,'hop2');land(300);land(720);land(1140);many('note',4,190,320)}},
  spin:{need:55,cost:14,run(){hold('ok',1900,'spin');land(500);many('star',4,190,330)}},
  roll:{need:25,cost:8,run(){hold('joy',2800,'flop');land(250);many('heart',4,190,400)}},
- ball:{need:45,cost:14,run(){turn(false);hold('wait',2000,'tilt');D.ball='1';if(pet3d)pet3d.toss();else fx('ball',318,506,{cls:'toss',s:46,t:.92});clearTimeout(tempT);tempT=setTimeout(()=>{hold('play',2400,'hop');land();setTimeout(()=>delete D.ball,300)},980)}},
+ ball:{need:45,cost:14,run(){turn(false);hold('wait',2000,'tilt');D.ball='1';if(pet3d)pet3d.toss();else fx('ball',318,506,{cls:'toss',s:46,t:.92});clearTimeout(tempT);tempT=setTimeout(()=>{delete D.ball;land();anim('hop');chain(['play',1000],['pick',950],['bring',3200],['drop',950],['play',1300])},980)}},
+ ask:{need:30,cost:10,run(){ACTS.ball.run()}},
+ suslik:{need:10,cost:5,run(){hold('suslik',3400)}},
+ beg:{need:0,cost:4,run(){hold('beg',3600)}},
+ paw:{need:0,cost:3,run(){hold('paw',2800)}},
+ sniff:{need:10,cost:3,run(){hold('sniff',3600)}},
+ dig:{need:40,cost:10,run(){hold('dig',2600);for(let i=0;i<7;i++)setTimeout(()=>{if(temp==='dig')puff(5)},350+i*300)}},
+ stretch:{need:0,cost:3,run(){hold('stretch',2400)}},
+ sneeze:{need:0,cost:2,run(){hold('ok',1500,'sneeze')}},
+ peek:{need:0,cost:1,run(){hold('ok',2300,'peek')}},
  zoom:{need:70,cost:22,run(){hold('walk',2400,'run');puff();setTimeout(puff,350);setTimeout(puff,1700)}},
  shake:{need:20,cost:8,run(){hold('wait',1500,'shake');if(D.place==='yard'&&D.season==='winter')many('puff',10,190,370,{s:7,y:-30,t:.8})}},
- bow:{need:35,cost:8,run(){hold('play',1900,'wig');setTimeout(()=>wiggle(false),900)}},
+ bow:{need:35,cost:8,run(){hold('pounce',1900,'wig');setTimeout(()=>wiggle(false),900)}},
  bone:{need:25,cost:6,run(){hold('wait',2200,'tilt');fx('bone',250,300,{y:-30,x:10,s:30,t:2})}},
  yawn:{need:0,cost:4,run(){hold('yawn',2000,'sink')}},
- lie:{need:0,cost:4,run(){hold('sad',2800,'sink');land(200);fx('drop',215,440,{y:26,x:10,s:26,t:2})}}
+ lie:{need:0,cost:4,run(){hold('sad',2800,'sink');land(200);fx('drop',D.place==='home'?146:142,D.place==='home'?392:490,{y:24,x:0,s:22,t:2})}}
 };
+// по очереди: увидела мяч, наклонилась и взяла, села и просит, положила обратно
+function chain(a,...rest){hold(a[0],a[1]);if(rest.length){clearTimeout(tempT);tempT=setTimeout(()=>chain(...rest),a[1])}}
 function nap(){napUntil=Date.now()+14000;hold('sleep',14000,'sink');land(250);poked=0;for(let i=0;i<9;i++)setTimeout(()=>{if(temp==='sleep')fx('z',105+i%3*8,470,{x:-20-i%3*10,y:-80,t:2.2})},900+i*1400);setTimeout(()=>{energy=Math.max(energy,85)},14000)}
 function act(name){lastAct=name;energy=Math.max(0,energy-ACTS[name].cost);ACTS[name].run();D.tired=energy<40?'1':''}
 function tap(y){
@@ -82,9 +95,10 @@ function tap(y){
  }
  if(energy<14)return nap();
  let can=Object.keys(ACTS).filter(k=>ACTS[k].need<=energy&&k!==lastAct);
- can=can.filter(k=>energy<40?['yawn','lie','tilt','roll','shake'].includes(k):!['yawn','lie'].includes(k));
+ if(D.place!=='yard')can=can.filter(k=>k!=='dig');
+ can=can.filter(k=>energy<40?['yawn','lie','tilt','roll','shake','stretch','paw','peek'].includes(k):!['yawn','lie'].includes(k));
  // голова, живот и лапы отвечают по-разному
- const zone=y<.42?['tilt','hop','bone','dance','shake']:y<.75?['roll','spin','bow','hop']:['ball','zoom','bow','dance'];
+ const zone=y<.42?['tilt','hop','bone','dance','shake','suslik','peek','sneeze']:y<.75?['roll','spin','bow','hop','beg','suslik','stretch']:['ball','zoom','bow','dance','paw','dig','ask','sniff'];
  const z=can.filter(k=>zone.includes(k));act(pick(z.length&&energy>=40?z:can));
 }
 // нажатие или поглаживание
@@ -105,8 +119,9 @@ setInterval(()=>{if(!document.hidden){energy=Math.min(100,energy+1);D.tired=ener
 (function idle(){setTimeout(()=>{
  if(!document.hidden&&!temp&&!$('#home').hidden){
   if(asleepBed()){fx('z',150,440,{x:-24,y:-80,t:2.6});if(Math.random()<.3)anim('twitch')}
-  else if(D.phase==='late')anim('sink');
-  else{const k=Math.random();if(k<.35)turn(!$('#flip').classList.contains('l'));else if(k<.6)hold('wait',2200,'tilt');else if(k<.75&&D.phase!=='due')hold('yawn',1800,'sink');else if(k<.9&&D.phase!=='due')hold('play',2200,'hop');else anim('hop')}
+  else if(D.phase==='late'||D.phase==='due'){const k=Math.random();if(k<.5)ACTS.beg.run();else if(k<.65)ACTS.paw.run();else if(k<.75)ACTS.suslik.run();else if(D.phase==='late')anim('sink');else hold('wait',2200,'tilt')} // голодная: просит «пожалуйста»
+  else if(D.walk&&Math.random()<.4)ACTS.beg.run();
+  else{const k=Math.random();if(k<.16)turn(!$('#flip').classList.contains('l'));else if(k<.28)anim('peek');else if(k<.38)hold('wait',2200,'tilt');else if(k<.47)hold('yawn',1800,'sink');else if(k<.56)anim('hop');else{const L=['suslik','beg','paw','sniff','stretch','ask','sneeze',...(D.place==='yard'?['dig']:[])].filter(x=>x!==lastAct);ACTS[lastAct=pick(L)].run()}}
  }idle()},6000+Math.random()*6000)})();
 
 window.react=type=>{
@@ -116,12 +131,12 @@ window.react=type=>{
  if(type==='playing')ACTS.ball.run();
 };
 window.showPose=showPose;showPose();
-function dogOff(){pet3d?.stop();pet3d=null;$('#dog3d')?.remove();document.body.classList.remove('d3');showPose()}
+function dogOff(){pet3d?.stop();pet3d=null;$('#dog3d')?.remove();document.body.classList.remove('d3','d3on');showPose()}
 let tries=0;
 function dogOn(){
  if(pet3d||tries>5)return;tries++;
  try{
-  const d=window.Dog3D.create($('.stage'),$('#chara'));pet3d=window.pet3d=d;d.tint({place:D.place,time:D.time,season:D.season,night:D.night});d.pose(temp||rest());d.onslow=()=>{tries=9;dogOff()};d.start();document.body.classList.add('d3');
+  const d=window.Dog3D.create($('.stage'),$('#chara'));pet3d=window.pet3d=d;d.tint({place:D.place,time:D.time,season:D.season,night:D.night});d.pose(temp||rest());d.onslow=()=>{tries=9;dogOff()};d.start();document.body.classList.add('d3');const shown=()=>{if(pet3d===d)document.body.classList.add('d3on')};d.canvas.addEventListener('animationend',shown,{once:true});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!d.canvas.getAnimations().length)shown()}));setTimeout(shown,4000);
   // iPhone забирает видеопамять у свёрнутого приложения: пока её нет, видна картинка, потом собираем Чару заново
   d.canvas.addEventListener('webglcontextlost',()=>{if(pet3d!==d)return;dogOff();again()});
  }catch(_){dogOff()}
@@ -132,7 +147,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pet3d&&w
 setTimeout(function wait(n=0){if(window.Dog3D)dogOn();else if(n<300)setTimeout(wait,200,n+1)},450);
 // Чара следит за пальцем
 {const st=$('.stage'),see=e=>{if(!pet3d)return;const r=st.getBoundingClientRect(),k=390/r.width;pet3d.look(((e.clientX-r.left)*k-150)/170,((e.clientY-r.top)*k-370)/190)};st.addEventListener('pointerdown',see,true);st.addEventListener('pointermove',see,true)}
-for(const n in FOOT)new Image().src=poseUrl(here(n)); // чтобы позы менялись без мигания
+for(const n in FOOT)if(!/suslik|beg|bring|pounce/.test(n)&&!LIKE[n])new Image().src=poseUrl(here(n)); // чтобы позы менялись без мигания
 
 // игра «Мячик»: в семейную историю не пишется
 let run=0,x=.5;const field=$('#field'),dog=$('#catcher');
@@ -143,11 +158,11 @@ $('#start').onclick=()=>{
  const k=$('#game').className;$('#start').hidden=true;
  if(k==='shell')return shell(1,++round);
  if(k==='pairs')return pairs();
- let score=0,balls=[],last=0,time=30,spawn=0;$('#score').textContent=0;
+ let score=0,balls=[],last=0,time=30,spawn=0;$('#score').textContent='Поймано: 0';
  const step=t=>{const dt=Math.min((t-(last||t))/1000,.05);last=t;time-=dt;spawn-=dt;
-  if(spawn<0){const n=el('i',null,'drop');field.append(n);balls.push({n,x:.1+Math.random()*.8,y:0});spawn=.55+time/80}
+  if(spawn<0){const n=el('i',null,'drop');n.innerHTML=ART.ball(40);field.append(n);balls.push({n,x:.1+Math.random()*.8,y:0});spawn=.55+time/80}
   balls=balls.filter(b=>{b.y+=dt*(.45+(30-time)/70);b.n.style.left=b.x*100+'%';b.n.style.top=b.y*100+'%';
-   if(b.y>.72&&b.y<.86&&Math.abs(b.x-x)<.17){$('#score').textContent=++score;b.n.remove();return false}
+   if(b.y>.72&&b.y<.86&&Math.abs(b.x-x)<.17){$('#score').textContent='Поймано: '+ ++score;b.n.remove();return false}
    if(b.y>1){b.n.remove();return false}return true});
   $('#left').textContent=Math.max(0,Math.ceil(time))+' с';
   if(time>0)run=requestAnimationFrame(step);else{stop();$('#score').textContent=`Поймано: ${score}`;if(score)sendScore('ball',score);$('#start').textContent='Ещё раз'}};
@@ -181,7 +196,7 @@ $('#bell').onclick=pushOn;$('#push').onclick=()=>pushed()?pushOff():pushOn();bel
 
 // код виджета сразу с именем, словом и адресом
 let widget='';
-window.prepSettings=async()=>{if(widget||!FAMILY)return;try{widget=await(await fetch('chara-widget.js?v=53168925')).text()}catch(e){}};
+window.prepSettings=async()=>{if(widget||!FAMILY)return;try{widget=await(await fetch('chara-widget.js?v=53168930')).text()}catch(e){}};
 $('#copyW').onclick=async()=>{
  if(FAMILY&&!store('code')){if(await askWord())say('Слово подошло. Нажмите «Скопировать» ещё раз');return}
  if(!FAMILY)return say('Виджет заработает после подключения сервера');
